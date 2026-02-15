@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVISION® Brand System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* --- SYSTEM COLORS --- */
+            --col-primary: #460DA1; 
+            --col-secondary-1: #C2A665;
+            --col-secondary-2: #23153F;
+            --col-neutral-dark: #1E1E1E;
+            --col-neutral-light: #F4F4FA;
+            --col-cta: #C2A665;
+        }
+
+        body {
+            background-color: #050505;
+            color: var(--col-neutral-light);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-display { font-family: 'Cinzel', serif; }
+        .font-body { font-family: 'Montserrat', sans-serif; }
+
+        /* --- MOTIFS & TEXTURES --- */
+        
+        /* 1. Marble Texture */
+        .motif-marble {
+            background-color: var(--col-neutral-dark);
+            background-image: 
+                radial-gradient(at 100% 0%, rgba(194, 166, 101, 0.05) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(70, 13, 161, 0.1) 0px, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        .motif-marble::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* 2. Sacred Grid */
+        .motif-geo-grid {
+            background-image: 
+                linear-gradient(rgba(194, 166, 101, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(194, 166, 101, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* 3. Controlled Light */
+        .motif-light-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(194, 166, 101, 0.15) 0%, transparent 60%);
+        }
+
+        /* 4. Deep Void Gradient */
+        .motif-void {
+            background: linear-gradient(180deg, #23153F 0%, #050505 100%);
+        }
+
+        .copy-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--col-secondary-1);
+            color: #000;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 2px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+            font-weight: 700;
+        }
+        .group:active .copy-tooltip { opacity: 1; }
+
+    </style>
+</head>
+<body class="p-6 md:p-16 max-w-[1600px] mx-auto">
+
+    <!-- HEADER -->
+    <header class="border-b border-white/10 pb-12 mb-16 flex flex-col md:flex-row justify-between items-end">
+        <div>
+            <p class="text-[10px] tracking-[0.4em] text-[#C2A665] uppercase mb-4">BrandKit System v2.0</p>
+            <h1 class="font-display text-6xl md:text-8xl text-white leading-none">NVISION<span class="text-[#C2A665]">®</span></h1>
+            <p class="mt-4 text-gray-400 max-w-xl font-light border-l-2 border-[#C2A665] pl-4">
+                Una sociedad privada guiada por Dios
+            </p>
+        </div>
+        <div class="mt-8 md:mt-0 text-right">
+            <span class="block text-xs text-gray-500 uppercase tracking-widest mb-1">Archetype</span>
+            <span class="font-display text-2xl text-white">Gobernante / Creador</span>
+        </div>
+    </header>
+
+    <!-- 01. CORE -->
+    <section class="mb-24">
+        <div class="flex items-center gap-4 mb-8">
+            <span class="text-[#C2A665] font-bold text-xl">01.</span>
+            <h2 class="text-2xl font-display uppercase tracking-widest">Brand Identity Core</h2>
+            <div class="h-px bg-white/10 flex-grow"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-[#111] p-6 border-t-2 border-[#460DA1]">
+                <h3 class="text-gray-500 text-xs uppercase tracking-widest mb-4">Voice</h3>
+                <div class="space-y-2 mb-4">
+                    <span class="block bg-[#460DA1]/20 text-[#a881ee] px-3 py-1 text-sm font-semibold w-fit">AUTORIDAD</span>
+                    <span class="block bg-[#460DA1]/20 text-[#a881ee] px-3 py-1 text-sm font-semibold w-fit">DISCIPLINA</span>
+                    <span class="block bg-[#460DA1]/20 text-[#a881ee] px-3 py-1 text-sm font-semibold w-fit">ESTOICISMO</span>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed">Directa, firme y elevada. No pide permiso, establece estándares.</p>
+            </div>
+            <div class="bg-[#111] p-6 border-t-2 border-[#C2A665]">
+                <h3 class="text-gray-500 text-xs uppercase tracking-widest mb-4">Visuals</h3>
+                <p class="font-display text-lg text-white mb-2">Templo Moderno</p>
+                <p class="text-sm text-gray-400 leading-relaxed mb-4">Mármol, piedra, oro mate y luz controlada.</p>
+                <div class="flex gap-2">
+                    <div class="w-8 h-8 rounded bg-[#1E1E1E] border border-gray-700"></div>
+                    <div class="w-8 h-8 rounded bg-[#C2A665]"></div>
+                    <div class="w-8 h-8 rounded bg-black border border-[#460DA1]"></div>
+                </div>
+            </div>
+            <div class="bg-[#111] p-6 border-t-2 border-white">
+                <h3 class="text-gray-500 text-xs uppercase tracking-widest mb-4">Values</h3>
+                <ul class="space-y-3 text-sm text-gray-300">
+                    <li class="flex gap-2"><span class="text-[#C2A665] font-bold">1.</span><span><strong>Integridad:</strong> Ser genuino.</span></li>
+                    <li class="flex gap-2"><span class="text-[#C2A665] font-bold">2.</span><span><strong>Lealtad:</strong> Confianza absoluta.</span></li>
+                    <li class="flex gap-2"><span class="text-[#C2A665] font-bold">3.</span><span><strong>Acción:</strong> Materialización.</span></li>
+                </ul>
+            </div>
+            <div class="bg-cover bg-center relative p-6 flex flex-col justify-end overflow-hidden group h-full min-h-[200px]" style="background-color: #000;">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#460DA1] to-black opacity-60"></div>
+                <div class="relative z-10">
+                    <h3 class="text-white text-xs uppercase tracking-widest mb-1 opacity-70">The Vibe</h3>
+                    <p class="font-display text-2xl text-white">PAZ & ORDEN</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02. LOGO SYSTEM -->
+    <section class="mb-24">
+        <div class="flex items-center gap-4 mb-8">
+            <span class="text-[#C2A665] font-bold text-xl">02.</span>
+            <h2 class="text-2xl font-display uppercase tracking-widest">Logo System</h2>
+            <div class="h-px bg-white/10 flex-grow"></div>
+        </div>
+
+        <!-- PART 1: LOGO LOGIC -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 bg-[#111] p-8 rounded-sm border border-white/5 mb-8">
+            <div class="col-span-1 flex flex-col items-center justify-center py-12 border-b md:border-b-0 md:border-r border-white/10 relative">
+                <!-- MAIN SYMBOL -->
+                <div class="w-56 h-56 relative mb-6 drop-shadow-[0_0_25px_rgba(194,166,101,0.15)]">
+                    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <circle cx="100" cy="100" r="90" stroke="#C2A665" stroke-width="7"/>
+                        <path d="M100 32 L168 100 L100 168 L32 100 Z" stroke="#C2A665" stroke-width="7" stroke-linejoin="miter"/>
+                        <path d="M100 60 L135 110 H65 L100 60Z" stroke="#C2A665" stroke-width="7" stroke-linejoin="miter"/>
+                        <line x1="100" y1="110" x2="100" y2="168" stroke="#C2A665" stroke-width="7"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500 uppercase tracking-widest">Primary Symbol</span>
+            </div>
+
+            <!-- Logo Logic -->
+            <div class="col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- MENTE -->
+                <div class="p-4 bg-black/50 border border-white/5 rounded text-center h-full flex flex-col justify-center">
+                    <div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center">
+                        <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-full w-auto">
+                            <path d="M50 10 L85 60 H15 L50 10Z" stroke="#C2A665" stroke-width="4" stroke-linejoin="miter"/>
+                            <line x1="50" y1="60" x2="50" y2="110" stroke="#C2A665" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-[#C2A665] font-display text-sm mb-1">MENTE</h4>
+                    <p class="text-[10px] text-gray-500">El Triángulo. Origen.</p>
+                </div>
+                <!-- ENTORNO -->
+                <div class="p-4 bg-black/50 border border-white/5 rounded text-center h-full flex flex-col justify-center">
+                    <div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <circle cx="50" cy="50" r="40" stroke="#C2A665" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-[#C2A665] font-display text-sm mb-1">ENTORNO</h4>
+                    <p class="text-[10px] text-gray-500">El Círculo. Expansión.</p>
+                </div>
+                <!-- ACCIÓN -->
+                <div class="p-4 bg-black/50 border border-white/5 rounded text-center h-full flex flex-col justify-center">
+                    <div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <path d="M50 10 L90 50 L50 90 L10 50 Z" stroke="#C2A665" stroke-width="4" stroke-linejoin="miter"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-[#C2A665] font-display text-sm mb-1">ACCIÓN</h4>
+                    <p class="text-[10px] text-gray-500">El Cuadrado. Materia.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PART 2: LOGO USAGE -->
+        <h3 class="text-lg text-white font-display uppercase tracking-widest mb-6 border-l-2 border-[#C2A665] pl-4">Logo Architecture</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-[#111] p-8 border border-white/5 flex flex-col items-center justify-center gap-4 group hover:border-[#C2A665] transition-colors">
+                 <div class="w-24 h-24">
+                    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <circle cx="100" cy="100" r="90" stroke="#C2A665" stroke-width="7"/>
+                        <path d="M100 32 L168 100 L100 168 L32 100 Z" stroke="#C2A665" stroke-width="7" stroke-linejoin="miter"/>
+                        <path d="M100 60 L135 110 H65 L100 60Z" stroke="#C2A665" stroke-width="7" stroke-linejoin="miter"/>
+                        <line x1="100" y1="110" x2="100" y2="168" stroke="#C2A665" stroke-width="7"/>
+                    </svg>
+                 </div>
+                 <span class="text-[#C2A665] text-xs font-bold uppercase tracking-widest">Isotipo</span>
+            </div>
+            <div class="bg-[#111] p-8 border border-white/5 flex flex-col items-center justify-center gap-4 group hover:border-[#C2A665] transition-colors">
+                 <div class="h-24 flex items-center">
+                    <h2 class="font-display text-3xl text-white tracking-widest">NVISION<span class="text-[#C2A665]">®</span></h2>
+                 </div>
+                 <span class="text-[#C2A665] text-xs font-bold uppercase tracking-widest">Logotipo</span>
+            </div>
+            <div class="bg-[#111] p-8 border border-white/5 flex flex-col items-center justify-center gap-4 group hover:border-[#C2A665] transition-colors">
+                 <div class="flex flex-col items-center gap-2">
+                    <div class="w-16 h-16">
+                        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <circle cx="100" cy="100" r="90" stroke="#C2A665" stroke-width="10"/>
+                            <path d="M100 32 L168 100 L100 168 L32 100 Z" stroke="#C2A665" stroke-width="10" stroke-linejoin="miter"/>
+                            <path d="M100 60 L135 110 H65 L100 60Z" stroke="#C2A665" stroke-width="10" stroke-linejoin="miter"/>
+                            <line x1="100" y1="110" x2="100" y2="168" stroke="#C2A665" stroke-width="10"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-lg text-white tracking-widest">NVISION</h2>
+                 </div>
+                 <span class="text-[#C2A665] text-xs font-bold uppercase tracking-widest">Imagotipo (V)</span>
+            </div>
+            <div class="bg-[#111] p-8 border border-white/5 flex flex-col items-center justify-center gap-4 group hover:border-[#C2A665] transition-colors">
+                 <div class="flex items-center gap-3 h-24">
+                    <div class="w-10 h-10">
+                        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <circle cx="100" cy="100" r="90" stroke="#C2A665" stroke-width="14"/>
+                            <path d="M100 32 L168 100 L100 168 L32 100 Z" stroke="#C2A665" stroke-width="14" stroke-linejoin="miter"/>
+                            <path d="M100 60 L135 110 H65 L100 60Z" stroke="#C2A665" stroke-width="14" stroke-linejoin="miter"/>
+                            <line x1="100" y1="110" x2="100" y2="168" stroke="#C2A665" stroke-width="14"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-xl text-white tracking-widest">NVISION</h2>
+                 </div>
+                 <span class="text-[#C2A665] text-xs font-bold uppercase tracking-widest">Imagotipo (H)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03. COLOR SYSTEM -->
+    <section class="mb-24">
+        <div class="flex items-center gap-4 mb-8">
+            <span class="text-[#C2A665] font-bold text-xl">03.</span>
+            <h2 class="text-2xl font-display uppercase tracking-widest">Color System</h2>
+            <div class="h-px bg-white/10 flex-grow"></div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div class="group cursor-pointer relative">
+                <div class="h-32 bg-[#460DA1] rounded-t-sm shadow-[0_0_20px_rgba(70,13,161,0.2)]"></div>
+                <div class="bg-[#1a1a1a] p-3 rounded-b-sm border border-white/5">
+                    <span class="block text-xs text-gray-500 uppercase mb-1">Primary</span>
+                    <span class="font-mono text-[#C2A665] text-sm">#460DA1</span>
+                </div>
+            </div>
+            <div class="group cursor-pointer relative">
+                <div class="h-32 bg-[#C2A665] rounded-t-sm"></div>
+                <div class="bg-[#1a1a1a] p-3 rounded-b-sm border border-white/5">
+                    <span class="block text-xs text-gray-500 uppercase mb-1">Secondary</span>
+                    <span class="font-mono text-white text-sm">#C2A665</span>
+                </div>
+            </div>
+            <div class="group cursor-pointer relative">
+                <div class="h-32 bg-[#23153F] rounded-t-sm border border-white/10"></div>
+                <div class="bg-[#1a1a1a] p-3 rounded-b-sm border border-white/5">
+                    <span class="block text-xs text-gray-500 uppercase mb-1">Deep</span>
+                    <span class="font-mono text-white text-sm">#23153F</span>
+                </div>
+            </div>
+            <div class="group cursor-pointer relative">
+                <div class="h-32 bg-[#1E1E1E] rounded-t-sm border border-white/10"></div>
+                <div class="bg-[#1a1a1a] p-3 rounded-b-sm border border-white/5">
+                    <span class="block text-xs text-gray-500 uppercase mb-1">Neutral Dark</span>
+                    <span class="font-mono text-white text-sm">#1E1E1E</span>
+                </div>
+            </div>
+            <div class="group cursor-pointer relative">
+                <div class="h-32 bg-[#C2A665] rounded-t-sm flex items-center justify-center">
+                    <span class="text-black font-bold text-xs uppercase border border-black px-2 py-1">Button</span>
+                </div>
+                <div class="bg-[#1a1a1a] p-3 rounded-b-sm border border-white/5">
+                    <span class="block text-xs text-red-400 uppercase mb-1">CTA</span>
+                    <span class="font-mono text-white text-sm">#C2A665</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04. TYPOGRAPHY -->
+    <section class="mb-24">
+        <div class="flex items-center gap-4 mb-8">
+            <span class="text-[#C2A665] font-bold text-xl">04.</span>
+            <h2 class="text-2xl font-display uppercase tracking-widest">Typography</h2>
+            <div class="h-px bg-white/10 flex-grow"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Headlines -->
+            <div>
+                <div class="flex justify-between items-baseline mb-4 border-b border-white/10 pb-2">
+                    <span class="text-[#C2A665] text-xs uppercase tracking-widest">Headline Font</span>
+                    <span class="text-gray-500 text-xs">Cinzel (Google Fonts)</span>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-6xl font-display text-white leading-none">Aa</p>
+                        <p class="text-4xl font-display text-white mt-2">IMPERIO Y LEGADO</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-gray-600 text-[10px] uppercase">H1 - Regular - 64px</span>
+                            <p class="font-display text-2xl text-white">TITULAR H1</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-600 text-[10px] uppercase">H2 - Bold - 32px</span>
+                            <p class="font-display font-bold text-xl text-[#C2A665]">SUBTÍTULO H2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div>
+                <div class="flex justify-between items-baseline mb-4 border-b border-white/10 pb-2">
+                    <span class="text-[#C2A665] text-xs uppercase tracking-widest">Body Font</span>
+                    <span class="text-gray-500 text-xs">Montserrat (Google Fonts)</span>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-6xl font-body text-gray-300 leading-none font-light">Aa</p>
+                        <p class="text-sm font-body text-gray-300 mt-4 leading-relaxed">
+                            ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+                            abcdefghijklmnopqrstuvwxyz<br>
+                            0123456789
+                        </p>
+                    </div>
+                    <div>
+                         <span class="text-gray-600 text-[10px] uppercase">Body - Regular - 16px</span>
+                         <p class="font-body text-sm text-gray-400 mt-1">
+                             "No es lo que creas, es quién eres y con quién te rodeas. El entorno adecuado sostiene la frecuencia correcta para la materialización."
+                         </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. MOTIFS LIBRARY -->
+    <section class="mb-24">
+        <div class="flex items-center gap-4 mb-8">
+            <span class="text-[#C2A665] font-bold text-xl">05.</span>
+            <h2 class="text-2xl font-display uppercase tracking-widest">Visual Motifs</h2>
+            <div class="h-px bg-white/10 flex-grow"></div>
+        </div>
+
+        <!-- I. Foundations -->
+        <div class="mb-12">
+            <h3 class="text-sm text-[#C2A665] uppercase tracking-widest mb-4 border-l-2 border-[#C2A665] pl-3">I. Foundations</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="motif-marble aspect-video border border-white/10 p-6 flex flex-col justify-end group hover:border-[#C2A665] transition-colors"><h4 class="font-display text-lg text-white">Dark Marble</h4></div>
+                <div class="motif-geo-grid aspect-video border border-white/10 p-6 flex flex-col justify-end bg-[#0a0a0a] group hover:border-[#C2A665] transition-colors"><h4 class="font-display text-lg text-white">Sacred Grid</h4></div>
+                <div class="motif-void aspect-video border border-white/10 p-6 flex flex-col justify-end group hover:border-[#C2A665] transition-colors"><h4 class="font-display text-lg text-white">Deep Void</h4></div>
+            </div>
+        </div>
+
+        <!-- II. Structure -->
+        <div class="mb-12">
+            <h3 class="text-sm text-[#C2A665] uppercase tracking-widest mb-4 border-l-2 border-[#C2A665] pl-3">II. Structure</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="aspect-video bg-[#111] border border-white/10 flex items-center justify-center p-8 group hover:border-[#C2A665] transition-colors">
+                    <div class="w-full flex items-center gap-4"><div class="h-px bg-[#C2A665] flex-grow opacity-50"></div><div class="w-2 h-2 rotate-45 border border-[#C2A665]"></div><div class="h-px bg-[#C2A665] flex-grow opacity-50"></div></div>
+                </div>
+                <div class="aspect-video bg-[#111] border border-white/10 flex items-center justify-center p-8 group hover:border-[#C2A665] transition-colors">
+                    <div class="h-full flex flex-col items-center justify-center gap-1 opacity-60 group-hover:opacity-100 transition-opacity"><div class="w-16 h-2 border-t border-b border-[#C2A665]"></div><div class="flex gap-1 h-12"><div class="w-1 bg-[#C2A665]/50"></div><div class="w-1 bg-[#C2A665]/50"></div><div class="w-1 bg-[#C2A665]/50"></div></div></div>
+                </div>
+                <div class="aspect-video bg-[#111] border border-white/10 flex items-center justify-center p-8 group hover:border-[#C2A665] transition-colors relative">
+                    <div class="absolute inset-4 border border-[#C2A665]/30"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IV. Classical Heritage -->
+        <div class="mb-12">
+            <h3 class="text-sm text-[#C2A665] uppercase tracking-widest mb-4 border-l-2 border-[#C2A665] pl-3">IV. Classical Heritage</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                
+                <!-- Stoic Bust -->
+                <div class="aspect-[3/4] bg-[#111] border border-white/10 flex flex-col items-center justify-center p-6 group hover:border-[#C2A665] transition-colors">
+                    <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-32 w-auto text-gray-600 group-hover:text-[#C2A665] transition-colors">
+                        <path d="M50 20C65 20 75 35 72 55C70 65 65 70 65 75C65 85 75 95 85 100H15C25 95 35 85 35 75C35 70 30 65 28 55C25 35 35 20 50 20Z" fill="currentColor" opacity="0.8"/>
+                        <path d="M30 40C25 30 35 20 50 20C65 20 75 30 70 40" stroke="#C2A665" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span class="text-[10px] text-gray-400 uppercase mt-4">Stoic</span>
+                </div>
+
+                <!-- Corinthian Column -->
+                <div class="aspect-[3/4] bg-[#111] border border-white/10 flex flex-col items-center justify-center p-6 group hover:border-[#C2A665] transition-colors">
+                    <svg viewBox="0 0 60 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-40 w-auto text-gray-500 group-hover:text-white transition-colors">
+                        <rect x="10" y="10" width="40" height="5" fill="#C2A665"/>
+                        <path d="M15 15L10 25H50L45 15H15Z" fill="#C2A665"/>
+                        <rect x="15" y="35" width="30" height="100" fill="currentColor"/>
+                        <line x1="20" y1="35" x2="20" y2="135" stroke="black" stroke-opacity="0.3"/>
+                        <line x1="30" y1="35" x2="30" y2="135" stroke="black" stroke-opacity="0.3"/>
+                        <line x1="40" y1="35" x2="40" y2="135" stroke="black" stroke-opacity="0.3"/>
+                        <rect x="10" y="135" width="40" height="10" fill="#C2A665"/>
+                    </svg>
+                    <span class="text-[10px] text-gray-400 uppercase mt-4">Corinthian</span>
+                </div>
+
+                <!-- Laurel Wreath -->
+                <div class="aspect-[3/4] bg-[#111] border border-white/10 flex flex-col items-center justify-center p-6 group hover:border-[#C2A665] transition-colors">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-24 w-auto text-[#C2A665]">
+                        <path d="M50 85C30 85 15 65 15 45C15 25 35 15 50 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M50 85C70 85 85 65 85 45C85 25 65 15 50 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <ellipse cx="25" cy="45" rx="8" ry="3" transform="rotate(-45 25 45)" fill="currentColor" opacity="0.7"/>
+                        <ellipse cx="75" cy="45" rx="8" ry="3" transform="rotate(45 75 45)" fill="currentColor" opacity="0.7"/>
+                    </svg>
+                    <span class="text-[10px] text-gray-400 uppercase mt-4">Victory</span>
+                </div>
+
+                <!-- Portal -->
+                <div class="aspect-[3/4] bg-[#111] border border-white/10 flex flex-col items-center justify-center p-6 group hover:border-[#C2A665] transition-colors">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-24 w-auto">
+                        <path d="M20 90V40C20 20 35 10 50 10C65 10 80 20 80 40V90" stroke="#C2A665" stroke-width="2"/>
+                        <rect x="15" y="90" width="10" height="5" fill="#C2A665"/>
+                        <rect x="75" y="90" width="10" height="5" fill="#C2A665"/>
+                    </svg>
+                    <span class="text-[10px] text-gray-400 uppercase mt-4">Portal</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 06. ASSETS & TEMPLATES -->
+    <section class="mb-12">
+        <div class="flex items-center gap-4 mb-8">
+            <span class="text-[#C2A665] font-bold text-xl">06.</span>
+            <h2 class="text-2xl font-display uppercase tracking-widest">Assets & Templates (Master Files)</h2>
+            <div class="h-px bg-white/10 flex-grow"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- A. Square Post -->
+            <div class="flex flex-col gap-2">
+                <div class="aspect-square motif-marble border border-[#C2A665]/30 relative p-6 flex items-center justify-center overflow-hidden">
+                    <div class="w-full h-full border border-[#C2A665] opacity-50 relative">
+                        <div class="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-[#C2A665]"></div>
+                        <div class="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-[#C2A665]"></div>
+                        <div class="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-[#C2A665]"></div>
+                        <div class="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-[#C2A665]"></div>
+                    </div>
+                </div>
+                <span class="text-[10px] text-gray-500 uppercase tracking-widest text-center">A. Post Base (1:1)</span>
+            </div>
+
+            <!-- B. Vertical Story -->
+            <div class="flex flex-col gap-2">
+                <div class="aspect-[4/5] bg-[#050505] border border-white/10 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#460DA1]/10 to-transparent"></div>
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-[radial-gradient(circle_at_top,_rgba(194,166,101,0.15),transparent_70%)]"></div>
+                    <div class="absolute bottom-0 w-full h-24 bg-gradient-to-t from-[#1E1E1E] to-transparent"></div>
+                    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 w-12 h-1 bg-[#C2A665]/50"></div>
+                </div>
+                <span class="text-[10px] text-gray-500 uppercase tracking-widest text-center">B. Story Base (4:5)</span>
+            </div>
+
+            <!-- C. Rectangular Ad -->
+            <div class="flex flex-col gap-2">
+                <div class="aspect-video motif-geo-grid border border-white/10 relative flex items-center bg-[#0a0a0a] overflow-hidden">
+                    <div class="absolute left-0 h-full w-1 bg-[#C2A665]"></div>
+                    <div class="absolute right-0 h-full w-1/2 bg-gradient-to-l from-[#1E1E1E]/50 to-transparent"></div>
+                </div>
+                <span class="text-[10px] text-gray-500 uppercase tracking-widest text-center">C. Ad Base (16:9)</span>
+            </div>
+
+            <!-- D. Banner Horizontal -->
+            <div class="flex flex-col gap-2 col-span-1 md:col-span-2 lg:col-span-3">
+                <div class="w-full aspect-[3/1] motif-marble border border-white/10 relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-black/20"></div>
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_#000000_100%)] opacity-60"></div>
+                    <div class="w-full h-px bg-gradient-to-r from-transparent via-[#C2A665]/50 to-transparent"></div>
+                </div>
+                <span class="text-[10px] text-gray-500 uppercase tracking-widest text-center">D. Header Banner (1500x500)</span>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 pt-8 flex justify-between items-end text-xs text-gray-600">
+        <div>
+            <p>NVISION® Brand System</p>
+            <p>Strictly Confidential</p>
+        </div>
+        <div class="text-right">
+            <p>Generated via BrandKit System™</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Copy to Clipboard Logic
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('click', function() {
+                const hex = this.querySelector('.font-mono')?.innerText;
+                if(hex) {
+                    navigator.clipboard.writeText(hex);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
